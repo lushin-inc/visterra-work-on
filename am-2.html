@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AM-2 — What they still want</title>
+<meta property="og:title" content="Visterra Topics">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stable:#21245C; --fresh:#00ADED; --energetic:#0045C2;
+  --passionate:#E34554; --fireball:#F05A28; --limitless:#FAB040;
+  --bg:#F7F8FA; --surface:#FFFFFF; --surface-2:#F1F3F7;
+  --text:#21245C; --text-soft:#5A6079; --text-faint:#8A90A6; --line:#E3E6EF;
+  --shadow:0 1px 2px rgba(33,36,92,.05), 0 8px 24px rgba(33,36,92,.06);
+  --shadow-lg:0 2px 4px rgba(33,36,92,.06), 0 18px 48px rgba(33,36,92,.10);
+  --nav-w:300px; --nav-w-collapsed:76px;
+}
+html[data-theme="dark"]{
+  --bg:#0C0E1C; --surface:#151933; --surface-2:#1D2242;
+  --text:#EEF1FA; --text-soft:#A8AFC9; --text-faint:#767D9B; --line:#282E52;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.35), 0 18px 48px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',Arial,sans-serif;font-weight:400;
+  -webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+
+.app{display:flex;min-height:100vh}
+
+.nav{width:var(--nav-w);flex:0 0 var(--nav-w);background:var(--surface);border-right:1px solid var(--line);
+  padding:22px 16px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;
+  transition:width .22s ease,flex-basis .22s ease,padding .22s ease;z-index:40}
+body.nav-collapsed .nav{width:var(--nav-w-collapsed);flex-basis:var(--nav-w-collapsed);padding-left:12px;padding-right:12px}
+.nav-top{display:flex;align-items:center;gap:10px;margin-bottom:20px;min-height:34px}
+.nav-toggle{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:var(--surface-2);color:var(--text-soft);transition:background .18s ease,color .18s ease}
+.nav-toggle:hover{background:var(--line);color:var(--text)}
+.nav-toggle svg{width:16px;height:16px}
+.nav-title{font-size:14px;font-weight:500;letter-spacing:.1px;color:var(--text-soft);white-space:nowrap;overflow:hidden}
+body.nav-collapsed .nav-title{display:none}
+.nav-list{display:flex;flex-direction:column;gap:3px;overflow-y:auto;overflow-x:hidden;flex:1;margin:0 -6px;padding:0 6px}
+.nav-list::-webkit-scrollbar{width:6px}
+.nav-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.nav-item{display:flex;align-items:flex-start;gap:12px;width:100%;padding:11px 12px;border-radius:12px;
+  text-align:left;color:var(--text-soft);transition:background .16s ease,color .16s ease}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.active{background:var(--surface-2);color:var(--text)}
+.nav-dot{width:11px;height:11px;flex:0 0 11px;border-radius:4px;margin-top:4px;background:var(--g);
+  box-shadow:0 0 0 3px var(--surface), 0 2px 8px var(--glow)}
+.nav-item.active .nav-dot{width:13px;height:13px;flex-basis:13px}
+.nav-label{flex:1;font-size:13.5px;font-weight:400;line-height:1.35}
+.nav-item.active .nav-label{font-weight:500}
+.nav-count{font-size:11.5px;margin-top:2px;color:var(--text-faint);font-variant-numeric:tabular-nums}
+.nav-item.done .nav-count{color:var(--fresh);font-weight:500}
+body.nav-collapsed .nav-label,body.nav-collapsed .nav-count{display:none}
+body.nav-collapsed .nav-item{justify-content:center;padding:13px 0}
+.nav-home{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--text-soft);
+  margin-bottom:8px;transition:background .16s ease,color .16s ease}
+.nav-home:hover{background:var(--surface-2);color:var(--text)}
+.nav-home svg{width:15px;height:15px;flex:0 0 15px}
+.nav-home span{font-size:13.5px}
+body.nav-collapsed .nav-home span{display:none}
+body.nav-collapsed .nav-home{justify-content:center;padding:13px 0}
+.nav-foot{display:flex;align-items:center;gap:8px;padding-top:14px;margin-top:8px;border-top:1px solid var(--line)}
+.pill{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;background:var(--surface-2);
+  color:var(--text-soft);font-size:12px;white-space:nowrap;transition:background .16s ease,color .16s ease}
+.pill:hover{background:var(--line);color:var(--text)}
+.pill svg{width:14px;height:14px;flex:0 0 14px}
+body.nav-collapsed .nav-foot{flex-direction:column}
+body.nav-collapsed .pill span{display:none}
+body.nav-collapsed .pill{padding:10px;justify-content:center}
+
+.main{flex:1;min-width:0;padding:44px 52px 96px;max-width:1020px}
+.eyebrow{font-size:12.5px;font-weight:300;color:var(--text-faint);letter-spacing:.3px;margin:0 0 6px}
+.section-title{font-size:34px;font-weight:600;line-height:1.18;margin:0 0 30px;background:var(--g);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;max-width:24ch}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-radius:16px;padding:22px 26px 22px 22px;box-shadow:var(--shadow);
+  transition:box-shadow .18s ease,transform .18s ease,opacity .2s ease;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g)}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.box{width:26px;height:26px;flex:0 0 26px;margin-top:1px;border-radius:9px;border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;background:var(--surface);
+  transition:background .18s ease,border-color .18s ease}
+.box svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:opacity .18s ease,transform .18s ease;color:#fff}
+.card.checked .box{background:var(--g);border-color:transparent}
+.card.checked .box svg{opacity:1;transform:scale(1)}
+.card.checked{opacity:.45}
+.card.checked .quote{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--text-faint)}
+.quote{font-size:17px;font-weight:400;line-height:1.55;color:var(--text);margin:0}
+
+.callout{border:1px solid var(--line);border-radius:16px;background:var(--surface-2);padding:0;margin:0 0 14px;
+  overflow:hidden;box-shadow:var(--shadow)}
+.callout > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:18px 22px;
+  font-size:15px;font-weight:500;color:var(--text)}
+.callout > summary::-webkit-details-marker{display:none}
+.callout .chev{width:16px;height:16px;color:var(--text-faint);transition:transform .2s ease;flex:0 0 16px}
+.callout[open] .chev{transform:rotate(90deg)}
+.callout-body{padding:0 22px 22px 50px}
+.callout-body p{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--text-soft)}
+.callout-body p:last-child{margin-bottom:0}
+.callout-body strong{font-weight:500;color:var(--text)}
+.callout-body em{font-style:normal;color:var(--text)}
+.callout-body ul{margin:0;padding-left:18px}
+.callout-body li{font-size:15px;line-height:1.65;color:var(--text-soft);margin-bottom:8px}
+.callout-body li:last-child{margin-bottom:0}
+.progress-line{display:flex;align-items:center;gap:12px;margin:34px 0 0;font-size:12.5px;color:var(--text-faint);
+  font-variant-numeric:tabular-nums}
+.bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;max-width:260px}
+.bar span{display:block;height:100%;width:0;background:var(--g);transition:width .3s ease}
+.hidden{display:none}
+
+/* ---- hub ---- */
+.hub{min-height:100vh;display:flex;flex-direction:column;padding:40px 44px 44px}
+.hub-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.hub-title{font-size:15px;font-weight:500;color:var(--text-soft);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:440px}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;border-radius:24px;padding:32px 30px;
+  background:var(--g);box-shadow:0 18px 48px var(--glow);color:#fff;
+  transition:transform .18s ease,box-shadow .18s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 26px 64px var(--glow)}
+.tile .who{font-size:15px;font-weight:300;opacity:.85;margin:0 0 6px}
+.tile .what{font-size:34px;font-weight:600;line-height:1.12;margin:0}
+.tile .meta{margin-top:18px;font-size:13px;font-weight:300;opacity:.8}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.tiles{grid-template-columns:1fr}.tile{min-height:180px}}
+
+.scrim{display:none}
+@media (max-width:880px){
+  .main{padding:28px 22px 80px}
+  .section-title{font-size:27px;max-width:none}
+  .nav{position:fixed;left:0;top:0;bottom:0;transform:translateX(0);transition:transform .22s ease}
+  body.nav-collapsed .nav{transform:translateX(-100%);width:var(--nav-w);flex-basis:var(--nav-w)}
+  body.nav-collapsed .nav-label,body.nav-collapsed .nav-count,body.nav-collapsed .nav-title,
+  body.nav-collapsed .pill span,body.nav-collapsed .nav-home span{display:inline}
+  body.nav-collapsed .nav-item,body.nav-collapsed .nav-home{justify-content:flex-start;padding:11px 12px}
+  body.nav-collapsed .nav-foot{flex-direction:row}
+  body.nav-collapsed .pill{padding:9px 13px}
+  .app{display:block}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35;transition:opacity .2s ease}
+  body.nav-collapsed .scrim{opacity:0;pointer-events:none}
+  .fab{display:flex;position:fixed;left:16px;bottom:16px;z-index:50;width:52px;height:52px;border-radius:16px;
+    align-items:center;justify-content:center;background:var(--surface);box-shadow:var(--shadow-lg);
+    border:1px solid var(--line);color:var(--text)}
+  .fab svg{width:20px;height:20px}
+  .hub{padding:24px 20px}
+}
+.fab{display:none}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+  <aside class="nav">
+    <div class="nav-top">
+      <button class="nav-toggle" id="navToggle" aria-label="Collapse navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="nav-title">AM-2</div>
+    </div>
+    <a class="nav-home" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      <span>Home</span>
+    </a>
+    <nav class="nav-list" id="navList"></nav>
+    <div class="nav-foot">
+      <button class="pill" id="themeBtn">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <button class="pill" id="resetBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset</span>
+      </button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<button class="fab" id="fab" aria-label="Open navigation">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
+<script>
+const SECTIONS = [{"id": "difficult", "title": "Difficult and upset customers", "frm": "#00ADED", "to": "#0045C2", "items": ["dealing with difficult customers", "How to calm a customer who is coming in irate", "selling to those that are upset", "How to continue a conversation when the customer is difficult to talk to", "mistake recovery"], "callout": {"label": "👀 This is a whole session AM-2 never got — open this", "html": "<p><strong>AM-2 never had Managing Difficult Conversations.</strong> AM-1 got it on 4/7 and Sales got it on 4/9. AM-2's calendar goes 4/2 negative reversing → 4/16 decision commitment, straight past it.</p><p>Five people asked for it in different words, starting on 2/19 — the earliest recurring ask in the AM-2 file.</p>"}}, {"id": "repair", "title": "Building and repairing the relationship", "frm": "#0045C2", "to": "#21245C", "items": ["Recovering/Improving relationships with key accounts that have soured due to poor communication/service during merger & buy out.", "the topic of building relationships with customers", "Relationship building and types of relationships.", "Making them more comfortable in the sale process."], "callout": null}, {"id": "objections", "title": "Handling objections", "frm": "#E34554", "to": "#F05A28", "items": ["Feilding objections", "learning how to handle objections", "Overcoming objections."], "callout": null}, {"id": "listening", "title": "Listening instead of assuming", "frm": "#F05A28", "to": "#FAB040", "items": ["More information on how to become a better tunning in the clients needs, not assuming", "How to uncover pain in ways that aren’t too salesy", "resolutions to problems that customers don't even know they have", "What steps to take to be a better communicator when in meetings with clients"], "callout": null}, {"id": "ignored", "title": "Getting a response", "frm": "#21245C", "to": "#E34554", "items": ["How to approach ignored proposals without being pushy.", "What customer communication methods work best for our industry."], "callout": null}, {"id": "confidence", "title": "Confidence to ask the hard questions", "frm": "#21245C", "to": "#00ADED", "items": ["How to feel more comfortable asking the hard questions", "Building confidence for the AMs to ask the right questions."], "callout": null}, {"id": "time", "title": "Time and workload", "frm": "#0045C2", "to": "#E34554", "items": ["How to manage your time effectively when the busy season rolls around", "priority when weeks are packed fitting it all in"], "callout": null}, {"id": "process", "title": "Parts of the process they have not had", "frm": "#E34554", "to": "#21245C", "items": ["Cold Calling", "Ways to be more effective in each stage of a deal (ex. being more effective at discovery, presentation, negotiation, etc)", "next steps in the sales process", "removing contract services in exchange for capital expenditures."], "callout": null}, {"id": "howtaught", "title": "How they want to be taught", "frm": "#FAB040", "to": "#F05A28", "items": ["I would like to see more roleplays with topics learned.", "Better explanation of this course.", "CRM tracking in our exact ecosystem"], "callout": null}, {"id": "covered", "title": "Already covered — filtered out", "frm": "#8A90A6", "to": "#5A6079", "reference": true, "blocks": [{"label": "Price — 2 asks, covered 7/9", "html": "<ul><li>“closing deals when my price is higher than the competitor.”</li><li>“3rd bid push back help”</li></ul>"}, {"label": "Pain funnel and questioning — 2 asks, covered 6/18", "html": "<ul><li>“Strong leading questions”</li><li>“Trigger words for pain points”</li></ul>"}, {"label": "Decision commitment — 1 ask, covered 4/16 and 4/30", "html": "<ul><li>“Continued support on how to lead the conversation to yes.”</li></ul>"}, {"label": "Cross-sell and upsell — 1 ask, covered 5/20 and 6/4", "html": "<ul><li>“Upselling”</li></ul>"}, {"label": "Objections is a partial, not a clean covered", "html": "<p>7/9 covered pricing and price pressure. The three objection asks below it are older and broader than price, and none of them names price — so they stayed on the open list. Worth a look before you decide.</p>"}]}];
+const GROUP = "AM-2";
+const KEY = 'visterra-asks-am2-v1';
+let checked={};
+try{ checked=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ checked={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(checked)); }catch(e){} }
+const hex2rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
+const DARK_LIFT={'#21245C':'#6068C9','#0045C2':'#3E7BE8','#000000':'#3A4080','#5A6079':'#98A0C0','#8A90A6':'#B9C0DA'};
+function gradOf(s){
+  const dark=document.documentElement.dataset.theme==='dark';
+  const f=dark?(DARK_LIFT[s.frm]||s.frm):s.frm, t=dark?(DARK_LIFT[s.to]||s.to):s.to;
+  return {grad:`linear-gradient(120deg, ${f} 0%, ${t} 100%)`, glow:hex2rgba(t,.35)};
+}
+function applyGrads(){
+  SECTIONS.forEach(s=>{
+    const {grad,glow}=gradOf(s);
+    document.querySelectorAll(`.nav-item[data-id="${s.id}"], section[data-id="${s.id}"]`).forEach(el=>{
+      el.style.setProperty('--g',grad); el.style.setProperty('--glow',glow);
+    });
+  });
+}
+const navList=document.getElementById('navList'), main=document.getElementById('main');
+const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+SECTIONS.forEach(s=>{
+  const b=document.createElement('button');
+  b.className='nav-item'; b.dataset.id=s.id;
+  b.innerHTML=`<span class="nav-dot"></span><span class="nav-label">${s.title}</span><span class="nav-count" data-count="${s.id}"></span>`;
+  b.addEventListener('click',()=>{ location.hash=s.id; if(window.innerWidth<=880) setNav(false); });
+  navList.appendChild(b);
+
+  const sec=document.createElement('section');
+  sec.className='hidden'; sec.dataset.id=s.id;
+  let h=`<p class="eyebrow">${GROUP}</p><h1 class="section-title">${s.title}</h1>`;
+  if(s.callout) h+=`<details class="callout" open><summary>${chev}${s.callout.label}</summary><div class="callout-body">${s.callout.html}</div></details>`;
+  if(s.reference){
+    h+=s.blocks.map(bl=>`<details class="callout"><summary>${chev}${bl.label}</summary><div class="callout-body">${bl.html}</div></details>`).join('');
+  }else{
+    h+='<div class="cards">'+s.items.map((q,i)=>{
+      const id=s.id+'-'+i, on=!!checked[id];
+      return `<button class="card${on?' checked':''}" data-key="${id}">
+        <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <p class="quote">${q.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</p></button>`;
+    }).join('')+'</div>';
+    h+=`<div class="progress-line"><div class="bar"><span data-bar="${s.id}"></span></div><span data-prog="${s.id}"></span></div>`;
+  }
+  sec.innerHTML=h; main.appendChild(sec);
+});
+main.addEventListener('click',e=>{
+  const card=e.target.closest('.card'); if(!card) return;
+  const k=card.dataset.key;
+  checked[k]=!checked[k]; if(!checked[k]) delete checked[k];
+  card.classList.toggle('checked',!!checked[k]); save(); paint();
+});
+function paint(){
+  SECTIONS.forEach(s=>{
+    const el=document.querySelector(`[data-count="${s.id}"]`), item=document.querySelector(`.nav-item[data-id="${s.id}"]`);
+    if(s.reference){ if(el) el.textContent=''; return; }
+    const total=s.items.length, done=s.items.filter((_,i)=>checked[s.id+'-'+i]).length;
+    if(el) el.textContent=`${done}/${total}`;
+    if(item) item.classList.toggle('done',done===total);
+    const bar=document.querySelector(`[data-bar="${s.id}"]`); if(bar) bar.style.width=(done/total*100)+'%';
+    const pr=document.querySelector(`[data-prog="${s.id}"]`); if(pr) pr.textContent=`${done} of ${total}`;
+  });
+}
+function route(){
+  const raw=(location.hash||'').replace('#','');
+  const id=SECTIONS.some(s=>s.id===raw)?raw:SECTIONS[0].id;
+  document.querySelectorAll('.main > section').forEach(s=>s.classList.toggle('hidden',s.dataset.id!==id));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.id===id));
+  window.scrollTo({top:0});
+}
+window.addEventListener('hashchange',route);
+const NAVKEY='visterra-nav-open';
+function setNav(open){ document.body.classList.toggle('nav-collapsed',!open); try{localStorage.setItem(NAVKEY,open?'1':'0');}catch(e){} }
+let navOpen=true;
+try{ const v=localStorage.getItem(NAVKEY); if(v!==null) navOpen=v==='1'; }catch(e){}
+if(window.innerWidth<=880) navOpen=false;
+setNav(navOpen);
+document.getElementById('navToggle').addEventListener('click',()=>setNav(document.body.classList.contains('nav-collapsed')));
+document.getElementById('fab').addEventListener('click',()=>setNav(true));
+document.getElementById('scrim').addEventListener('click',()=>setNav(false));
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  checked={}; save();
+  document.querySelectorAll('.card.checked').forEach(c=>c.classList.remove('checked'));
+  paint();
+});
+
+const THEMEKEY='visterra-theme';
+const sunPath='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const moonPath='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  const i=document.getElementById('themeIcon'), l=document.getElementById('themeLabel');
+  if(i) i.innerHTML = t==='dark'?sunPath:moonPath;
+  if(l) l.textContent = t==='dark'?'Light':'Dark';
+  try{localStorage.setItem(THEMEKEY,t);}catch(e){}
+  if(typeof applyGrads==='function') applyGrads();
+}
+let theme='light';
+try{ theme=localStorage.getItem(THEMEKEY)||'light'; }catch(e){}
+setTheme(theme);
+document.getElementById('themeBtn').addEventListener('click',()=>
+  setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
+applyGrads(); route(); paint();
+</script>
+</body></html>
